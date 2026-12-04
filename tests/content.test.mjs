@@ -64,9 +64,14 @@ test("Production export includes both locales and every published project with c
   for (const locale of ["en", "es"]) {
     for (const route of [
       "",
-      ...["tufoot", "focum", "thirld-world-invasion", "gaming-servers"].map(
-        (slug) => `projects/${slug}/`,
-      ),
+      ...[
+        "tufoot",
+        "mariela-erp",
+        "pampa-alerta",
+        "focum",
+        "thirld-world-invasion",
+        "gaming-servers",
+      ].map((slug) => `projects/${slug}/`),
     ]) {
       const html = await readFile(`out/${locale}/${route}index.html`, "utf8");
       assert.ok(html.includes(`<html lang="${locale}"`));

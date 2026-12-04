@@ -64,7 +64,7 @@ try {
   await expect(page.locator("h1")).toContainText("tuFoot");
   await expect(
     page.getByRole("link", { name: "Visitar tuFoot" }).first(),
-  ).toHaveAttribute("href", "https://tufoot.com");
+  ).toHaveAttribute("href", "https://tufoot.deangueira.com");
   await expect(page.locator(".detail-platforms .product-link")).toHaveCount(3);
   await expect(page.locator(".case-contributions article")).toHaveCount(3);
   await expect(page.locator(".product-phone img")).toHaveCount(3);
@@ -83,6 +83,8 @@ try {
   await page.waitForURL("**/en/projects/tufoot/");
   for (const slug of [
     "tufoot",
+    "mariela-erp",
+    "pampa-alerta",
     "focum",
     "thirld-world-invasion",
     "gaming-servers",
@@ -92,6 +94,30 @@ try {
     );
     expect(response.status()).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
+    if (["mariela-erp", "pampa-alerta"].includes(slug)) {
+      await expect(page.locator(".visual-cover img")).toBeVisible();
+      await page.waitForFunction(() => {
+        const img = document.querySelector(".visual-cover img");
+        return img?.complete && img.naturalWidth > 0;
+      });
+      await page.screenshot({
+        path: `qa-output/${slug}-desktop.png`,
+        fullPage: true,
+        animations: "disabled",
+      });
+      await page.locator(".language").click();
+      await page.waitForURL(`**/es/projects/${slug}/`);
+      const expected =
+        slug === "mariela-erp"
+          ? "https://mariela.deangueira.com/bienvenida"
+          : "https://pampaalerta.deangueira.com";
+      await expect(
+        page.locator(".detail-platforms .product-link"),
+      ).toHaveAttribute("href", expected);
+      await page.locator(".gallery-button").click();
+      await expect(page.locator(".lightbox")).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
   }
   await page.goto("http://127.0.0.1:3000/en/");
   await page.locator("#contact-name").fill("Test & María");
@@ -102,7 +128,7 @@ try {
   await page.locator('.contact-form button[type="submit"]').click();
   await expect(page.locator(".form-status")).toContainText("email draft");
   report.push(
-    "Desktop: WebGL, timeline, capabilities, locale routes, four project pages and honest mail fallback pass.",
+    "Desktop: WebGL, timeline, capabilities, locale routes, six project pages and honest mail fallback pass.",
   );
   for (const width of [375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -156,6 +182,21 @@ try {
       ),
       `Focum overflow at ${width}px`,
     ).toBe(false);
+    for (const slug of ["mariela-erp", "pampa-alerta"]) {
+      await page.goto(`http://127.0.0.1:3000/es/projects/${slug}/`);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+        `${slug} overflow at ${width}px`,
+      ).toBe(false);
+      if (width === 375)
+        await page.screenshot({
+          path: `qa-output/${slug}-mobile.png`,
+          fullPage: true,
+          animations: "disabled",
+        });
+    }
   }
   report.push(
     "Responsive layouts: 375, 768, 1024 and 1440px without horizontal overflow; mobile menu passes.",

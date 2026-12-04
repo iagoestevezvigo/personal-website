@@ -2,7 +2,7 @@
 
 Portfolio bilingüe construido con Next.js App Router, React, TypeScript, next-intl, Three.js y Lucide. Diseño editorial oscuro, núcleo 3D original, contenido centralizado y exportación estática. Las fuentes Space Grotesk, Inter y JetBrains Mono se sirven localmente.
 
-El código de la aplicación está directamente en la raíz de este repositorio. Incluye los proyectos tuFoot, Focum (en fase de pruebas), Thirld World Invasion y las primeras comunidades de gaming, con contenido en inglés y español.
+El código de la aplicación está directamente en la raíz de este repositorio. Incluye los proyectos tuFoot, Mariela ERP, Pampa Alerta (plumero de la pampa), Focum (en fase de pruebas), Thirld World Invasion y las primeras comunidades de gaming, con contenido en inglés y español.
 
 ## Arranque
 
@@ -38,6 +38,7 @@ Para personalizar la configuración local, copia `.env.example` a `.env.local`. 
 | -------------------------------------------------------- | -------------------------------------- |
 | Nombre, correo, LinkedIn, biografía, fotografía y cifras | `src/data/profile.ts`                  |
 | Proyectos, estado, enlaces y medios                      | `src/data/projects.ts`                 |
+| Mariela ERP y Pampa Alerta                               | `src/data/business-projects.ts`        |
 | Empresas y experiencia                                   | `src/data/experience.ts`               |
 | Estudios, idiomas y voluntariado                         | `src/data/education.ts`                |
 | Categorías y herramientas                                | `src/data/skills.ts`                   |
@@ -130,6 +131,8 @@ Referencias de la integración: [API de envío de Resend](https://resend.com/doc
 Los textos están separados de la interfaz. Las rutas se generan por idioma y cada página incluye metadatos, canonical y `hreflang`. Para otro idioma, amplía `Locale`, `locales` y `Localized` en `src/types/content.ts`, registra sus mensajes en `src/i18n/messages.ts`, traduce todos los archivos de datos y amplía el selector y las alternativas SEO. El test de traducciones detecta claves diferentes entre inglés y español.
 
 ## Despliegue
+
+Para el servidor Ubuntu de `iagoestevez.deangueira.com`, consulta [la guía de despliegue](docs/server-deployment.md). El script `scripts/deploy-static-server.sh` compila, prueba y publica mediante releases con copia de seguridad y reversión automática si falla la comprobación HTTPS.
 
 Establece `NEXT_PUBLIC_SITE_URL` antes de compilar cuando cambie el dominio. Por defecto se utiliza el dominio reservado de Sites. El proyecto está configurado para generar `out/`:
 
