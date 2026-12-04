@@ -64,7 +64,7 @@ try {
   await expect(page.locator("h1")).toContainText("tuFoot");
   await expect(
     page.getByRole("link", { name: "Visitar tuFoot" }).first(),
-  ).toHaveAttribute("href", "https://tufoot.com");
+  ).toHaveAttribute("href", "https://tufoot.deangueira.com");
   await expect(page.locator(".detail-platforms .product-link")).toHaveCount(3);
   await expect(page.locator(".case-contributions article")).toHaveCount(3);
   await expect(page.locator(".product-phone img")).toHaveCount(3);

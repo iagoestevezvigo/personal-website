@@ -132,6 +132,8 @@ Los textos están separados de la interfaz. Las rutas se generan por idioma y ca
 
 ## Despliegue
 
+Para el servidor Ubuntu de `iagoestevez.deangueira.com`, consulta [la guía de despliegue](docs/server-deployment.md). El script `scripts/deploy-static-server.sh` compila, prueba y publica mediante releases con copia de seguridad y reversión automática si falla la comprobación HTTPS.
+
 Establece `NEXT_PUBLIC_SITE_URL` antes de compilar cuando cambie el dominio. Por defecto se utiliza el dominio reservado de Sites. El proyecto está configurado para generar `out/`:
 
 ```sh

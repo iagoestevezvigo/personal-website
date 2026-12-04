@@ -216,7 +216,7 @@ export const projects: Project[] = [
     links: [
       {
         label: t("Visit tuFoot", "Visitar tuFoot"),
-        url: "https://tufoot.com",
+        url: "https://tufoot.deangueira.com",
         type: "website",
       },
       {
