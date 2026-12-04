@@ -1,4 +1,7 @@
 /* Real product imagery and launch links share a reusable presentation system. */
+.visual-cover > img {
+  object-position: top;
+}
 .project-status.testing i {
   background: #e9be78;
 }
@@ -445,11 +448,15 @@
   border-color: #9dbf981a;
 }
 .detail-gallery .gallery-button > img {
-  aspect-ratio: 599/1300;
+  aspect-ratio: auto;
   width: 100%;
   height: auto;
   object-fit: contain;
   border-radius: 13px;
+}
+.detail-gallery .media-gallery > figure:only-child {
+  grid-column: 1/-1;
+  max-width: 960px;
 }
 .detail-gallery .gallery-button > svg {
   background: #0d1611aa;

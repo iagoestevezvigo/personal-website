@@ -1,5 +1,7 @@
 import { Project, text as t } from "@/types/content";
+import { businessProjects } from "./business-projects";
 export const projects: Project[] = [
+  ...businessProjects,
   {
     id: "tufoot",
     slug: "tufoot",
@@ -233,7 +235,7 @@ export const projects: Project[] = [
     id: "focum",
     slug: "focum",
     name: "Focum",
-    order: 2,
+    order: 4,
     status: "testing",
     featured: true,
     published: true,
@@ -283,7 +285,7 @@ export const projects: Project[] = [
     id: "thirld-world-invasion",
     slug: "thirld-world-invasion",
     name: "Thirld World Invasion",
-    order: 3,
+    order: 5,
     status: "development",
     featured: true,
     published: true,
@@ -329,7 +331,7 @@ export const projects: Project[] = [
     id: "gaming-servers",
     slug: "gaming-servers",
     name: "Early gaming communities",
-    order: 4,
+    order: 6,
     status: "completed",
     featured: false,
     published: true,

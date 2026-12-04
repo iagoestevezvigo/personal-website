@@ -14,10 +14,13 @@ export function ProjectVisual({
   const { work: m, visual: v } = getMessages(locale);
   if (project.coverImage)
     return (
-      <div className={`project-visual ${className}`}>
+      <div className={`project-visual visual-cover ${className}`}>
         <img
           src={project.coverImage}
-          alt={project.headline[locale]}
+          alt={
+            project.gallery.find((media) => media.src === project.coverImage)
+              ?.alt[locale] || project.headline[locale]
+          }
           loading="lazy"
         />
       </div>

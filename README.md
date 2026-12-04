@@ -2,7 +2,7 @@
 
 Portfolio bilingüe construido con Next.js App Router, React, TypeScript, next-intl, Three.js y Lucide. Diseño editorial oscuro, núcleo 3D original, contenido centralizado y exportación estática. Las fuentes Space Grotesk, Inter y JetBrains Mono se sirven localmente.
 
-El código de la aplicación está directamente en la raíz de este repositorio. Incluye los proyectos tuFoot, Focum (en fase de pruebas), Thirld World Invasion y las primeras comunidades de gaming, con contenido en inglés y español.
+El código de la aplicación está directamente en la raíz de este repositorio. Incluye los proyectos tuFoot, Mariela ERP, Pampa Alerta (plumero de la pampa), Focum (en fase de pruebas), Thirld World Invasion y las primeras comunidades de gaming, con contenido en inglés y español.
 
 ## Arranque
 
@@ -38,6 +38,7 @@ Para personalizar la configuración local, copia `.env.example` a `.env.local`. 
 | -------------------------------------------------------- | -------------------------------------- |
 | Nombre, correo, LinkedIn, biografía, fotografía y cifras | `src/data/profile.ts`                  |
 | Proyectos, estado, enlaces y medios                      | `src/data/projects.ts`                 |
+| Mariela ERP y Pampa Alerta                               | `src/data/business-projects.ts`        |
 | Empresas y experiencia                                   | `src/data/experience.ts`               |
 | Estudios, idiomas y voluntariado                         | `src/data/education.ts`                |
 | Categorías y herramientas                                | `src/data/skills.ts`                   |
