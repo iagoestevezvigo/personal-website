@@ -24,6 +24,8 @@ El script instala las dependencias del lockfile, compila con el dominio público
 
 En la primera ejecución se conserva `/var/www/iagoestevez` y se actualizan únicamente las dos directivas `root` del portfolio para utilizar la nueva ubicación. El script guarda las configuraciones anteriores, valida Nginx y hace una recarga gradual. Las publicaciones posteriores cambian el enlace a la release mediante una operación atómica. No se reinician los procesos PM2 ni los contenedores de las demás aplicaciones.
 
+La comprobación espera a que HTTPS devuelva el identificador de la release actual en `/_deployment.json`, porque una recarga de Nginx puede responder brevemente desde los workers anteriores. Después comprueba la portada y las páginas nuevas en ambos idiomas.
+
 Si una comprobación falla después de activar la release, el script restaura la configuración y el enlace anteriores y vuelve a recargar Nginx. Las releases y las copias anteriores se conservan; no hay borrado automático.
 
 ## Cambio local de tuFoot

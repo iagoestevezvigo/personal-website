@@ -48,6 +48,7 @@ install -d -m 700 "$backup"
 previous="$(readlink "$current" || true)"
 mkdir "$release"
 cp -a out/. "$release/"
+printf '{"commit":"%s","release":"%s"}\n' "$(git rev-parse HEAD)" "$release_id" > "$release/_deployment.json"
 active_root=/var/www/iagoestevez
 if [[ -n "$previous" && -d "$current" ]]; then active_root="$(readlink -f "$current")"; fi
 tar -czf "$backup/previous-webroot.tar.gz" -C "$active_root" .
@@ -87,6 +88,30 @@ for name in ('iagoestevez', 'deangueira-services'):
 PY
 nginx -t
 systemctl reload nginx
+
+# A successful reload signal does not mean the new workers are ready yet.
+# Wait for this exact release, rather than accepting a 200 from old workers.
+ready=0
+for attempt in {1..15}; do
+  if curl --fail --silent --show-error \
+      --resolve iagoestevez.deangueira.com:443:127.0.0.1 \
+      "$NEXT_PUBLIC_SITE_URL/_deployment.json" -o "$backup/readiness.json" 2>/dev/null && \
+      python3 - "$backup/readiness.json" "$release_id" <<'PY'
+import json, sys
+try:
+    with open(sys.argv[1]) as source:
+        value = json.load(source)
+    sys.exit(0 if value.get('release') == sys.argv[2] else 1)
+except (OSError, ValueError):
+    sys.exit(1)
+PY
+  then
+    ready=1
+    break
+  fi
+  sleep 1
+done
+[[ "$ready" -eq 1 ]] || { echo 'Nginx did not activate the new release in time.' >&2; false; }
 
 # Verify the actual HTTPS virtual host, including the two new project pages.
 for locale in en es; do
